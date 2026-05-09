@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Connect Food – Connect Over Every Sip</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #1a0a00;
+    --roast: #2e1503;
+    --caramel: #c07c3a;
+    --crema: #f5e6c8;
+    --latte: #e8d5b0;
+    --foam: #fdf6ec;
+    --accent: #d4831a;
+    --text-dark: #1a0a00;
+    --text-mid: #5c3d1e;
+    --text-light: #9a7050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--espresso);
+    color: var(--crema);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(26, 10, 0, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(192, 124, 58, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: var(--caramel);
+  }
+
+  .nav-logo span { color: var(--crema); font-style: italic; }
+
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  nav ul a {
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--latte); text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--caramel); }
+
+  .nav-cta {
+    background: var(--caramel);
+    color: var(--espresso) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--foam) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5%;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 65% 50%, rgba(192, 124, 58, 0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(212, 131, 26, 0.12) 0%, transparent 60%),
+      linear-gradient(160deg, #1a0a00 0%, #2e1503 50%, #1a0a00 100%);
+  }
+
+  .hero-rings {
+    position: absolute; right: -5%; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+  }
+  .hero-rings circle {
+    fill: none; stroke: rgba(192, 124, 58, 0.15);
+    stroke-width: 1;
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero-rings circle:nth-child(2) { animation-delay: 0.8s; }
+  .hero-rings circle:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.04); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 660px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--caramel);
+    border: 1px solid rgba(192, 124, 58, 0.4);
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--crema);
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--caramel);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.6;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--caramel);
+    color: var(--espresso);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 131, 26, 0.4);
+  }
+
+  .btn-outline {
+    border: 1.5px solid rgba(192, 124, 58, 0.5);
+    color: var(--crema);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--caramel);
+    background: rgba(192, 124, 58, 0.1);
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--caramel);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    padding: 3rem;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    display: inline-block;
+    width: 80px; height: 1px;
+    background: rgba(192, 124, 58, 0.3);
+    vertical-align: middle;
+  }
+  .divider span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--caramel);
+    vertical-align: middle;
+    margin: 0 1rem;
+  }
+
+  /* ── VIBES SECTION ── */
+  .vibes {
+    padding: 5rem 5%;
+    background: linear-gradient(180deg, var(--espresso) 0%, var(--roast) 100%);
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--caramel);
+    text-align: center; margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--crema);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--text-light);
+    text-align: center;
+    max-width: 520px; margin: 0 auto 3.5rem;
+    line-height: 1.6;
+  }
+
+  .vibes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .vibe-card {
+    background: rgba(192, 124, 58, 0.07);
+    border: 1px solid rgba(192, 124, 58, 0.15);
+    border-radius: 1rem;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .vibe-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--caramel), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .vibe-card:hover { transform: translateY(-6px); border-color: rgba(192, 124, 58, 0.4); }
+  .vibe-card:hover::before { opacity: 1; }
+
+  .vibe-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .vibe-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--crema); margin-bottom: 0.6rem;
+  }
+
+  .vibe-desc {
+    font-size: 0.87rem; color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── MENU ── */
+  .menu-section {
+    padding: 6rem 5%;
+    background: var(--foam);
+    position: relative;
+  }
+
+  .menu-section .section-title { color: var(--text-dark); }
+  .menu-section .section-label { color: var(--caramel); }
+  .menu-section .section-sub { color: var(--text-mid); }
+
+  .menu-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .tab-btn {
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    border: 1.5px solid rgba(192, 124, 58, 0.3);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--caramel);
+    color: var(--espresso);
+    border-color: var(--caramel);
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .menu-category {
+    margin-bottom: 3rem;
+  }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--text-dark);
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(192, 124, 58, 0.25);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .category-title span { color: var(--caramel); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 1.2rem;
+    background: white;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(192, 124, 58, 0.12);
+    transition: all 0.25s;
+  }
+  .menu-item:hover {
+    border-color: rgba(192, 124, 58, 0.4);
+    box-shadow: 0 4px 16px rgba(192, 124, 58, 0.1);
+    transform: translateX(3px);
+  }
+
+  .item-name {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--text-dark);
+    flex: 1;
+  }
+
+  .item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--caramel);
+    white-space: nowrap; margin-left: 1rem;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews {
+    padding: 6rem 5%;
+    background: linear-gradient(180deg, var(--roast) 0%, var(--espresso) 100%);
+    position: relative;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .review-card {
+    background: rgba(245, 230, 200, 0.06);
+    border: 1px solid rgba(192, 124, 58, 0.2);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .review-card:hover { border-color: rgba(192, 124, 58, 0.5); }
+
+  .review-quote {
+    font-size: 3rem; line-height: 1;
+    color: var(--caramel);
+    opacity: 0.4;
+    font-family: 'Playfair Display', serif;
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+
+  .review-stars { color: var(--caramel); font-size: 0.9rem; margin-bottom: 1rem; }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: var(--latte);
+    line-height: 1.7; margin-bottom: 1.5rem;
+  }
+
+  .reviewer {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--caramel);
+    letter-spacing: 0.06em;
+  }
+
+  .reviewer-meta {
+    font-size: 0.75rem; color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  /* ── INFO SECTION ── */
+  .info-section {
+    padding: 6rem 5%;
+    background: var(--foam);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .info-block .section-title { text-align: left; color: var(--text-dark); font-size: 2rem; }
+  .info-block .section-label { text-align: left; }
+
+  .info-list { list-style: none; margin-top: 2rem; }
+  .info-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(192, 124, 58, 0.15);
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .info-list li:last-child { border-bottom: none; }
+
+  .info-icon {
+    font-size: 1.2rem; flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .info-label {
+    font-weight: 600; color: var(--text-dark);
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.15rem;
+  }
+
+  .rating-display {
+    background: linear-gradient(135deg, var(--roast) 0%, var(--espresso) 100%);
+    border-radius: 1.2rem;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(192, 124, 58, 0.2);
+  }
+
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: var(--caramel);
+    line-height: 1;
+  }
+
+  .rating-stars { color: var(--caramel); font-size: 1.4rem; margin: 0.5rem 0; }
+
+  .rating-count {
+    font-size: 0.82rem; color: var(--latte);
+    letter-spacing: 0.1em;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(192, 124, 58, 0.15);
+    border: 1px solid rgba(192, 124, 58, 0.35);
+    color: var(--caramel);
+    border-radius: 2rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 0.3rem;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 8rem 5%;
+    background: linear-gradient(135deg, var(--roast) 0%, #3d1f07 100%);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(192, 124, 58, 0.12) 0%, transparent 70%);
+  }
+
+  .cta-section .section-title { margin-bottom: 1.5rem; }
+  .cta-section .section-sub { margin-bottom: 3rem; }
+
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .phone-link {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--caramel);
+    text-decoration: none;
+    display: block; margin-top: 2rem;
+    transition: color 0.3s;
+  }
+  .phone-link:hover { color: var(--crema); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f0500;
+    padding: 2.5rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(192, 124, 58, 0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--caramel);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem; color: var(--text-light);
+    opacity: 0.6;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 0 5%; padding-top: 80px; }
+    .hero-stats { gap: 1.5rem; }
+    .hero-rings { display: none; }
+    .info-section { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── STICKY CTA BAR ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+    background: rgba(26, 10, 0, 0.95);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(192, 124, 58, 0.25);
+    padding: 0.9rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+  .sticky-bar.show { transform: translateY(0); }
+  .sticky-bar-text { font-size: 0.85rem; color: var(--latte); }
+  .sticky-bar-text strong { color: var(--caramel); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Coffee <span>Connect</span> Food</div>
+  <ul>
+    <li><a href="#vibes">The Vibe</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:09321398262" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-rings" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="280"/>
+    <circle cx="300" cy="300" r="220"/>
+    <circle cx="300" cy="300" r="160"/>
+    <circle cx="300" cy="300" r="100" fill="rgba(192,124,58,0.06)" stroke="rgba(192,124,58,0.25)" stroke-width="1.5"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-tag">☕ Goregaon West, Mumbai</div>
+    <h1 class="hero-title">
+      Every Sip,<br>
+      <em>Every Story</em>
+    </h1>
+    <p class="hero-subtitle">
+      A cozy corner where coffees are crafted, conversations flow freely,
+      and connections are made over every warm cup and chilled glass.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore the Menu</a>
+      <a href="#visit" class="btn-outline">Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4.4★</span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">622+</span>
+        <span class="stat-label">Happy Reviews</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2:30 AM</span>
+        <span class="stat-label">Late Night Open</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBES -->
+<section class="vibes" id="vibes">
+  <div class="divider"><span></span></div>
+  <div class="section-label">Why Guests Love Us</div>
+  <h2 class="section-title">More Than Just a Café</h2>
+  <p class="section-sub">A place that feels like home — warm, playful, and always welcoming.</p>
+
+  <div class="vibes-grid">
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">🎲</span>
+      <div class="vibe-title">Board Games & Fun</div>
+      <p class="vibe-desc">From kids to adults, our collection of games turns every visit into a lively adventure with friends and family.</p>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">🌿</span>
+      <div class="vibe-title">Cozy Ambience</div>
+      <p class="vibe-desc">Warm lights, soft music, and comfortable seating — perfect for unwinding, working quietly, or catching up.</p>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">🌱</span>
+      <div class="vibe-title">100% Vegetarian</div>
+      <p class="vibe-desc">Our entire menu is vegetarian, with plenty of options for health-conscious guests and big appetites alike.</p>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">🏳️‍🌈</span>
+      <div class="vibe-title">LGBTQ+ Friendly</div>
+      <p class="vibe-desc">An inclusive space where everyone is welcome, celebrated, and made to feel completely at home.</p>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">🌙</span>
+      <div class="vibe-title">Open Till 2:30 AM</div>
+      <p class="vibe-desc">Late nights call for good coffee and great company. We're here when everyone else has closed.</p>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-icon">💰</span>
+      <div class="vibe-title">Great Value</div>
+      <p class="vibe-desc">Starting at just ₹200 per person — quality food and drinks that won't break the bank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label">What We Serve</div>
+  <h2 class="section-title" style="color:var(--text-dark)">Our Full Menu</h2>
+  <p class="section-sub" style="color:var(--text-mid)">Crafted with care, served with warmth. Something for every mood and every moment.</p>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showTab('hot')">☕ Hot Drinks</button>
+    <button class="tab-btn" onclick="showTab('cold')">🧊 Cold Drinks</button>
+    <button class="tab-btn" onclick="showTab('bites')">🍟 Snacks & Bites</button>
+    <button class="tab-btn" onclick="showTab('mains')">🍕 Mains & Plates</button>
+    <button class="tab-btn" onclick="showTab('sweets')">🍰 Sweets & Bakes</button>
+  </div>
+
+  <!-- HOT -->
+  <div class="menu-panel active" id="tab-hot">
+    <div class="menu-category">
+      <div class="category-title">☕ Coffee <span>Classics</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Espresso</span><span class="item-price">₹179</span></div>
+        <div class="menu-item"><span class="item-name">Americano</span><span class="item-price">₹239</span></div>
+        <div class="menu-item"><span class="item-name">Cappuccino</span><span class="item-price">₹269</span></div>
+        <div class="menu-item"><span class="item-name">Cafe Latte</span><span class="item-price">₹269</span></div>
+        <div class="menu-item"><span class="item-name">Flat White</span><span class="item-price">₹279</span></div>
+        <div class="menu-item"><span class="item-name">Irish Coffee</span><span class="item-price">₹279</span></div>
+        <div class="menu-item"><span class="item-name">Macchiato</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Con Panna</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Affogato</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Cortado</span><span class="item-price">₹319</span></div>
+        <div class="menu-item"><span class="item-name">Cafe Mocha</span><span class="item-price">₹329</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍫 Hot Chocolate <span>& Teas</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Traditional Hot Chocolate</span><span class="item-price">₹369</span></div>
+        <div class="menu-item"><span class="item-name">Nutella Hot Chocolate</span><span class="item-price">₹389</span></div>
+        <div class="menu-item"><span class="item-name">Tiramisu Hot Chocolate</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Dark Hot Chocolate</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Black Tea (Kaali Chai)</span><span class="item-price">₹159</span></div>
+        <div class="menu-item"><span class="item-name">Masala Tea (Kadak Chai)</span><span class="item-price">₹179</span></div>
+        <div class="menu-item"><span class="item-name">Honey Tea (Lemon or Ginger)</span><span class="item-price">₹189</span></div>
+        <div class="menu-item"><span class="item-name">Green Tea (8 varieties)</span><span class="item-price">₹269</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">✨ Beverage <span>Add-Ons</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Espresso Shot</span><span class="item-price">₹99</span></div>
+        <div class="menu-item"><span class="item-name">Flavors (Vanilla, Caramel, Hazelnut…)</span><span class="item-price">₹89</span></div>
+        <div class="menu-item"><span class="item-name">Toppings (Cinnamon, Cocoa, Java Chips…)</span><span class="item-price">₹49</span></div>
+        <div class="menu-item"><span class="item-name">Ice Cream</span><span class="item-price">₹99</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLD -->
+  <div class="menu-panel" id="tab-cold">
+    <div class="menu-category">
+      <div class="category-title">🧊 Iced Coffees <span>& Frappes</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Iced Espresso</span><span class="item-price">₹189</span></div>
+        <div class="menu-item"><span class="item-name">Iced Americano</span><span class="item-price">₹249</span></div>
+        <div class="menu-item"><span class="item-name">Iced Cappuccino</span><span class="item-price">₹289</span></div>
+        <div class="menu-item"><span class="item-name">Iced Latte</span><span class="item-price">₹289</span></div>
+        <div class="menu-item"><span class="item-name">Vietnamese Iced Latte</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Foamed Iced Latte (2 flavors)</span><span class="item-price">₹359</span></div>
+        <div class="menu-item"><span class="item-name">Iced Mocha</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Cold Coffee</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Classic Coffee Frappe</span><span class="item-price">₹379</span></div>
+        <div class="menu-item"><span class="item-name">Dark Frappe</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Mocha Frappe</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Brownie Frappe</span><span class="item-price">₹409</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🥤 Milkshakes <span>& Smoothies</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Kitkat Milkshake</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Oreo Milkshake</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Nutella Milkshake</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Ferrero Rocher Milkshake</span><span class="item-price">₹419</span></div>
+        <div class="menu-item"><span class="item-name">Brownie Milkshake</span><span class="item-price">₹419</span></div>
+        <div class="menu-item"><span class="item-name">Smoothies (Strawberry, Mango, Blueberry, Mixed Berry)</span><span class="item-price">₹419</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍋 Refreshing <span>Cold Sips</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Iced Tea (Lemon, Peach, Strawberry)</span><span class="item-price">₹309</span></div>
+        <div class="menu-item"><span class="item-name">Slushes (4 flavors)</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Lemonade</span><span class="item-price">₹309</span></div>
+        <div class="menu-item"><span class="item-name">Classic Mojito (Mint, Peach, Guava)</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Black Mojito</span><span class="item-price">₹349</span></div>
+        <div class="menu-item"><span class="item-name">Goti Soda (7 flavors)</span><span class="item-price">₹159</span></div>
+        <div class="menu-item"><span class="item-name">Cold Drinks (5 options)</span><span class="item-price">₹119</span></div>
+        <div class="menu-item"><span class="item-name">Coolberg Non-Alcoholic Beer (6 flavors)</span><span class="item-price">₹189</span></div>
+        <div class="menu-item"><span class="item-name">Three Sisters (Non-alcoholic beer)</span><span class="item-price">₹189</span></div>
+        <div class="menu-item"><span class="item-name">Redbull</span><span class="item-price">₹239</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BITES -->
+  <div class="menu-panel" id="tab-bites">
+    <div class="menu-category">
+      <div class="category-title">🍟 Fries <span>& Crostinis</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Simply Salted Fries</span><span class="item-price">₹229</span></div>
+        <div class="menu-item"><span class="item-name">Peri Peri Fries</span><span class="item-price">₹249</span></div>
+        <div class="menu-item"><span class="item-name">Cheesy Fries</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Banana Fries</span><span class="item-price">₹309</span></div>
+        <div class="menu-item"><span class="item-name">Cottage & Cheese Fries</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Garlic & Cheese Crostini</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Chutney & Cheese Crostini</span><span class="item-price">₹319</span></div>
+        <div class="menu-item"><span class="item-name">Cheese Chilli Crostini</span><span class="item-price">₹349</span></div>
+        <div class="menu-item"><span class="item-name">Apple & Cheese Crostini</span><span class="item-price">₹339</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍜 Small Bites <span>& Maggi</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Korean Pull Apart</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Aloo Tikki Chaat</span><span class="item-price">₹309</span></div>
+        <div class="menu-item"><span class="item-name">Spinach Chaat</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Honey Chilli Potatoes</span><span class="item-price">₹389</span></div>
+        <div class="menu-item"><span class="item-name">Veggie Maggi</span><span class="item-price">₹239</span></div>
+        <div class="menu-item"><span class="item-name">Chili Pepper & Cheese Maggi</span><span class="item-price">₹259</span></div>
+        <div class="menu-item"><span class="item-name">Peri Peri Paneer Maggi</span><span class="item-price">₹289</span></div>
+        <div class="menu-item"><span class="item-name">Classic Nacho</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Loaded Nacho</span><span class="item-price">₹369</span></div>
+        <div class="menu-item"><span class="item-name">Jalapeno Poppers</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Crispy Paneer Bites</span><span class="item-price">₹369</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🥗 Healthy <span>Options</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Cup of Soup (Manchow or Tomato)</span><span class="item-price">₹329</span></div>
+        <div class="menu-item"><span class="item-name">Asian Salad</span><span class="item-price">₹389</span></div>
+        <div class="menu-item"><span class="item-name">Fattoush Salad</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Sweet Corn Avocado Carpaccio</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Pesto Pasta Salad</span><span class="item-price">₹419</span></div>
+        <div class="menu-item"><span class="item-name">Fruit & Honey Salad</span><span class="item-price">₹419</span></div>
+        <div class="menu-item"><span class="item-name">Cottage and Beans Salad</span><span class="item-price">₹429</span></div>
+        <div class="menu-item"><span class="item-name">Tofu Avocado Ranch Salad</span><span class="item-price">₹429</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAINS -->
+  <div class="menu-panel" id="tab-mains">
+    <div class="menu-category">
+      <div class="category-title">🍔 Big <span>Bites</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Aloo Tikki Burger</span><span class="item-price">₹289</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Steak Burger</span><span class="item-price">₹309</span></div>
+        <div class="menu-item"><span class="item-name">Mexican Beans Wrap</span><span class="item-price">₹369</span></div>
+        <div class="menu-item"><span class="item-name">Tandoori Paneer Wrap</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Greek Chique Wrap</span><span class="item-price">₹449</span></div>
+        <div class="menu-item"><span class="item-name">Smashed Falafel Pita</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Salsa Avocado Sandwich</span><span class="item-price">₹419</span></div>
+        <div class="menu-item"><span class="item-name">Classic Bombay Sandwich</span><span class="item-price">₹389</span></div>
+        <div class="menu-item"><span class="item-name">Italian Paneer Sandwich</span><span class="item-price">₹409</span></div>
+        <div class="menu-item"><span class="item-name">Insalata Avocado Toast</span><span class="item-price">₹439</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍕 Pizzas <span>& Pasta</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Margarita Pizza</span><span class="item-price">₹359</span></div>
+        <div class="menu-item"><span class="item-name">Chilli & Pepper Pizza</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Pesto & Cheese Pizza</span><span class="item-price">₹479</span></div>
+        <div class="menu-item"><span class="item-name">Farmers Choice Pizza</span><span class="item-price">₹499</span></div>
+        <div class="menu-item"><span class="item-name">BBQ Paneer Pizza</span><span class="item-price">₹449</span></div>
+        <div class="menu-item"><span class="item-name">Make Your Own Pasta</span><span class="item-price">₹419</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍛 Full <span>Plates</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Platter of Hummus</span><span class="item-price">₹589</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Bhurji & Pav</span><span class="item-price">₹399</span></div>
+        <div class="menu-item"><span class="item-name">Mexican Meal Plate</span><span class="item-price">₹499</span></div>
+        <div class="menu-item"><span class="item-name">Red Thai Curry</span><span class="item-price">₹509</span></div>
+        <div class="menu-item"><span class="item-name">Green Thai Curry</span><span class="item-price">₹509</span></div>
+        <div class="menu-item"><span class="item-name">Gallo Pinto</span><span class="item-price">₹509</span></div>
+        <div class="menu-item"><span class="item-name">Paneer Tikka Bowl</span><span class="item-price">₹539</span></div>
+        <div class="menu-item"><span class="item-name">Spring Roll Bowl</span><span class="item-price">₹599</span></div>
+        <div class="menu-item"><span class="item-name">Greek Plate</span><span class="item-price">₹629</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SWEETS -->
+  <div class="menu-panel" id="tab-sweets">
+    <div class="menu-category">
+      <div class="category-title">🧁 Fresh <span>Bakes</span></div>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:1rem;font-style:italic;">Best served warm with ice cream</p>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Walnut Brownie</span><span class="item-price">₹229</span></div>
+        <div class="menu-item"><span class="item-name">Caramel Muffin</span><span class="item-price">₹249</span></div>
+        <div class="menu-item"><span class="item-name">Chocolate Muffin</span><span class="item-price">₹249</span></div>
+        <div class="menu-item"><span class="item-name">Cookie Miniatures</span><span class="item-price">₹299</span></div>
+        <div class="menu-item"><span class="item-name">Dig In Cookie</span><span class="item-price">₹349</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">🍮 Sweet <span>Desserts</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Sizzling Brownie</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Caramel Ice Cream Bun</span><span class="item-price">₹339</span></div>
+        <div class="menu-item"><span class="item-name">Biscoff Tiramisu</span><span class="item-price">₹389</span></div>
+        <div class="menu-item"><span class="item-name">Cheesecake</span><span class="item-price">₹399</span></div>
+      </div>
+    </div>
+    <div class="menu-category">
+      <div class="category-title">➕ Food <span>Add-Ons</span></div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Garlic Crostini</span><span class="item-price">₹109</span></div>
+        <div class="menu-item"><span class="item-name">Pav</span><span class="item-price">₹99</span></div>
+        <div class="menu-item"><span class="item-name">Corn Chips</span><span class="item-price">₹109</span></div>
+        <div class="menu-item"><span class="item-name">Pita Chips</span><span class="item-price">₹129</span></div>
+        <div class="menu-item"><span class="item-name">Cheese / Cheese Sauce</span><span class="item-price">₹119</span></div>
+        <div class="menu-item"><span class="item-name">Veggie / Paneer</span><span class="item-price">₹109</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-label">What People Say</div>
+  <h2 class="section-title">Loved by Every Guest</h2>
+  <p class="section-sub">Real experiences from real visitors — here's why they keep coming back.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Coffee Connect Cafe is such a cozy and relaxing spot! The ambience is calm and peaceful, perfect for spending quality time or working quietly. Plenty of games for kids and adults — a fun place for everyone. Definitely a must visit cafe!</p>
+      <div class="reviewer">Samiksha</div>
+      <div class="reviewer-meta">Local Guide · Dinner · ₹200–400/person</div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">A refreshing find! The Gallo Pinto Bowl and Guava Mojito were flavorful and beautifully presented. The café has a warm, relaxed vibe with indoor games that make it perfect for hanging out with friends. Definitely a place I'd revisit.</p>
+      <div class="reviewer">Gatherlit</div>
+      <div class="reviewer-meta">Lunch · ₹800–1000/person · Must-try: Gallo Pinto</div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">From the moment you step inside, the warm decor and soft lighting create a welcoming ambience. The cappuccino was rich, creamy, and beautifully balanced. The staff are friendly and attentive — this cafe is a must-visit. Highly recommend!</p>
+      <div class="reviewer">Tejaswini S.</div>
+      <div class="reviewer-meta">Local Guide · 50 reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT INFO -->
+<div style="background:var(--foam); padding: 6rem 5%;" id="visit">
+  <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;">
+
+    <div class="reveal">
+      <div class="section-label" style="text-align:left;">Find Us</div>
+      <h2 class="section-title" style="text-align:left;color:var(--text-dark);font-size:2rem;margin-bottom:2rem;">Visit Coffee Connect Food</h2>
+      <ul class="info-list">
+        <li>
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Address</div>
+            Shop No. 8, Tulsi Deep CHS Ltd, Swami Vivekanand Rd, next to Enrich Salon, Kumud Nagar, Goregaon West, Mumbai 400104
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">🕙</span>
+          <div>
+            <div class="info-label">Hours</div>
+            Open daily · 10:00 AM – 2:30 AM
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">Phone</div>
+            <a href="tel:09321398262" style="color:var(--caramel);text-decoration:none;font-weight:600;">093213 98262</a>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">💸</span>
+          <div>
+            <div class="info-label">Price Range</div>
+            ₹200 – ₹1,000 per person
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">🌱</span>
+          <div>
+            <div class="info-label">Menu</div>
+            100% Vegetarian · Large vegetarian selection
+          </div>
+        </li>
+      </ul>
+      <div style="margin-top:1.5rem;">
+        <span class="badge">🏳️‍🌈 LGBTQ+ Friendly</span>
+        <span class="badge">🎲 Board Games Available</span>
+        <span class="badge">🌙 Open Late</span>
+        <span class="badge">🌱 All Veg</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="rating-display">
+        <div class="rating-big">4.4</div>
+        <div class="rating-stars">★★★★½</div>
+        <div class="rating-count">Based on 622+ Google Reviews</div>
+      </div>
+      <div style="background:white;border-radius:1rem;padding:1.5rem;border:1px solid rgba(192,124,58,0.15);">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--text-mid);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">What guests highlight</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Great ambience</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Good music</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Tasty food</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Board games</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Friendly staff</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Late night open</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Paneer pizza</span>
+          <span style="background:#f5e6c8;color:#5c3d1e;padding:0.35rem 0.8rem;border-radius:1rem;font-size:0.8rem;font-weight:500;">Outdoor seating</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div style="position:relative;z-index:2;">
+    <div class="section-label">Come Connect With Us</div>
+    <h2 class="section-title">Your Table is Waiting</h2>
+    <p class="section-sub">Whether it's a late-night coffee run, a leisurely brunch, or a game-filled evening — Coffee Connect Food is your place.</p>
+    <div class="cta-actions">
+      <a href="#menu" class="btn-primary">View Full Menu</a>
+      <a href="https://maps.google.com/?q=Coffee+Connect+Food+Goregaon+West+Mumbai" target="_blank" class="btn-outline">Get Directions</a>
+    </div>
+    <a href="tel:09321398262" class="phone-link">📞 093213 98262</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Coffee Connect Food</div>
+  <div class="footer-tagline">"Every sip, every story, every connection."</div>
+  <div class="footer-copy">Shop No. 8, Goregaon West, Mumbai · Open 10 AM – 2:30 AM · Govt. taxes applicable</div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>Coffee Connect Food</strong> — Open till 2:30 AM · Goregaon West
+  </div>
+  <a href="tel:09321398262" class="btn-primary" style="font-size:0.8rem;padding:0.6rem 1.4rem;">Call Now</a>
+</div>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) stickyBar.classList.add('show');
+    else stickyBar.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
